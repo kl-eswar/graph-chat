@@ -1,6 +1,6 @@
 import networkx as nx
 import matplotlib.pyplot as plt # type: ignore
-
+import json
 def get_graph():
     G = nx.Graph()
     G.add_node("1")
@@ -15,3 +15,5 @@ def plot_graph(G):
     nx.draw(G, with_labels=True)
     plt.show()
 
+def get_graph_json(G):
+    return json.dumps(nx.node_link_data(G), indent=4)
